@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Realms AI — Одиночное приключение</title>
+  <link rel="icon" type="image/svg+xml" href="/static/visual/icons/compass.svg" />
+  <link rel="stylesheet" href="/static/v2/app.css?v=r283" />
+  <link rel="stylesheet" href="/static/d20-3d.css?v=r283" />
+  <script src="/static/d20-3d.js?v=r283" defer></script>
+  <script src="/static/v2/wizard-info.js?v=r283" defer></script>
+  <script src="/static/v2/app.js?v=r283" defer></script>
+</head>
+<body class="effects">
+  <!-- ── ОБЩАЯ ШАПКА ────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-zone">
+        <button id="mobile-burger-btn" type="button" class="icon-button mobile-only" aria-label="Открыть меню" aria-controls="mobile-drawer" aria-expanded="false">☰</button>
+        <button type="button" id="header-brand" data-nav="welcome" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">✧</span><span>Solo Realms <b>AI</b></span>
+        </button>
+        <div id="mobile-play-title" hidden>
+          <div id="mobile-campaign-name"></div>
+          <div id="mobile-scene-sub"></div>
+        </div>
+      </div>
+
+      <nav class="global-nav desktop-only" aria-label="Главное меню">
+        <button type="button" data-nav="welcome" data-global="welcome" class="global-link is-current">Главная</button>
+        <details class="nav-dropdown" data-global="settings">
+          <summary class="global-link">Настройки <span aria-hidden="true">⌄</span></summary>
+          <div class="dropdown-panel">
+            <p class="menu-caption">Ваш игровой стол</p>
+            <button type="button" data-nav="settings" data-settings-jump="general" class="menu-item"><span>Общие</span><small>Запуск и поведение</small></button>
+            <button type="button" data-nav="settings" data-settings-jump="appearance" class="menu-item"><span>Оформление</span><small>Тема, звук и анимации</small></button>
+            <button type="button" data-nav="settings" data-settings-jump="cloud" class="menu-item"><span>ИИ-мастер</span><small>Речь Мастера и подключение</small></button>
+            <button type="button" data-nav="settings" data-settings-jump="data" class="menu-item"><span>Данные и копии</span><small>Сохранения, экспорт и аккаунт</small></button>
+          </div>
+        </details>
+        <details class="nav-dropdown" data-global="about">
+          <summary class="global-link">О проекте <span aria-hidden="true">⌄</span></summary>
+          <div class="dropdown-panel">
+            <p class="menu-caption">Solo Realms AI</p>
+            <button type="button" data-nav="about" data-anchor="about-overview" class="menu-item"><span>Об игре</span><small>Идея и возможности</small></button>
+            <button type="button" data-nav="about" data-anchor="about-guide" class="menu-item"><span>Как играть</span><small>От замысла до первого хода</small></button>
+            <button type="button" data-nav="about" data-anchor="about-version" class="menu-item"><span>Версия и авторство</span><small>SRD 5.2 и шрифты</small></button>
+          </div>
+        </details>
+      </nav>
+
+      <div class="header-actions">
+        <div id="header-vitals" hidden>
+          <span>♥ <b id="hdr-hp">—</b></span>
+          <span>КД <b id="hdr-ac">—</b></span>
+        </div>
+        <button id="header-sound-btn" type="button" class="icon-button desktop-only" aria-label="Звук стола" aria-pressed="true" title="Звук стола">♪</button>
+        <button id="desktop-theme-btn" type="button" class="icon-button desktop-only" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── МОБИЛЬНАЯ ШТОРКА ───────────────────────────────────────────────── -->
+  <div id="mobile-scrim" class="mobile-scrim" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Меню приложения">
+    <div class="drawer-heading">
+      <div><p class="menu-caption">Solo Realms AI</p><h2>Ваше приключение</h2></div>
+      <button id="mobile-drawer-close" type="button" class="icon-button" aria-label="Закрыть меню">✕</button>
+    </div>
+    <nav aria-label="Мобильное меню" class="drawer-content">
+      <button type="button" data-nav="welcome" class="menu-item">Главная</button>
+      <div id="drawer-campaign-tools" hidden>
+        <p class="menu-caption">Текущая игра</p>
+        <button type="button" data-nav="play" class="menu-item">Вернуться к сцене</button>
+        <button type="button" id="mobile-open-hero" class="menu-item">Герой и журнал</button>
+      </div>
+      <details class="mobile-group">
+        <summary>Настройки</summary>
+        <button type="button" data-nav="settings" data-settings-jump="general" class="menu-item"><span>Общие</span><small>Запуск и поведение</small></button>
+        <button type="button" data-nav="settings" data-settings-jump="appearance" class="menu-item"><span>Оформление</span><small>Тема, звук и анимации</small></button>
+        <button type="button" data-nav="settings" data-settings-jump="cloud" class="menu-item"><span>ИИ-мастер</span><small>Речь Мастера и подключение</small></button>
+        <button type="button" data-nav="settings" data-settings-jump="data" class="menu-item"><span>Данные и копии</span><small>Сохранения и экспорт</small></button>
+      </details>
+      <details class="mobile-group">
+        <summary>О проекте</summary>
+        <button type="button" data-nav="about" data-anchor="about-overview" class="menu-item">Об игре</button>
+        <button type="button" data-nav="about" data-anchor="about-guide" class="menu-item">Как играть</button>
+        <button type="button" data-nav="about" data-anchor="about-version" class="menu-item">Версия и авторство</button>
+      </details>
+      <button type="button" id="mobile-theme-row" class="menu-item">Оформление: тёмное</button>
+      <button type="button" id="mobile-sound-row" class="menu-item">♪ Звук стола: включён</button>
+      <form id="mobile-logout-form" method="post" action="/auth/logout" hidden>
+        <button type="submit" class="menu-item">Выйти из аккаунта</button>
+      </form>
+    </nav>
+  </aside>
+
+  <!-- ── КОНТЕКСТНАЯ ПОЛОСА ПУТИ (journey-bar) ──────────────────────────── -->
+  <div id="journey-bar" class="journey-bar" hidden>
+    <div class="journey-inner">
+      <div>
+        <p class="menu-caption" id="journey-eyebrow">Новое приключение</p>
+        <p id="journey-title" class="journey-title">Подготовьте мир вашей истории</p>
+      </div>
+      <nav id="setup-navigation" class="journey-steps" aria-label="Этапы нового приключения">
+        <button type="button" data-nav="preparation" data-step="preparation"><span class="step-number">1</span><span>Мир и сюжет</span></button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button type="button" id="journey-hero" data-nav="wizard" data-step="wizard"><span class="step-number">2</span><span>Ваш герой</span></button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <span class="future-step"><span class="step-number">3</span><span>Первый ход</span></span>
+      </nav>
+      <nav id="play-navigation" class="play-tools" aria-label="Инструменты приключения" hidden>
+        <button type="button" data-nav="play" aria-current="page">Сцена</button>
+        <button type="button" id="btn-open-hero">Герой и журнал</button>
+        <button type="button" id="scene-sheet-toggle" aria-controls="scene-character-sheet" aria-expanded="true">Скрыть лист</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ── ОСНОВНЫЕ ЭКРАНЫ ────────────────────────────────────────────────── -->
+  <main>
+    <!-- 1. ГЛАВНАЯ -->
+    <section id="view-welcome" class="app-view active">
+      <div class="welcome-grid">
+        <div>
+          <p class="eyebrow">Одиночное приключение · D&amp;D 2024</p>
+          <h1 class="welcome-title">Тихая история<br />на целый вечер</h1>
+          <p class="welcome-lead">Мастер помнит, что было вчера. Правила считает движок, слова пишет рассказчик.</p>
+
+          <div class="welcome-actions">
+            <div class="continue-wrap" id="welcome-continue-wrap" hidden>
+              <button type="button" id="welcome-continue-btn" class="btn-primary welcome-cta">
+                <span>Продолжить приключение</span><span aria-hidden="true">→</span>
+              </button>
+              <div class="continue-hover">
+                <b id="welcome-continue-title">Загрузка…</b>
+                <span id="welcome-continue-meta"></span>
+              </div>
+            </div>
+
+            <button type="button" data-nav="preparation" class="btn-primary welcome-cta">
+              <span>Новое приключение</span><span aria-hidden="true">+</span>
+            </button>
+          </div>
+
+          <div id="welcome-campaigns" class="welcome-campaigns"></div>
+
+          <div class="welcome-foot">
+            <span id="welcome-llm-note">Облачный Мастер · правила Nat20</span>
+            <button type="button" data-nav="about" class="muted">О проекте</button>
+          </div>
+        </div>
+
+        <div class="welcome-compass" aria-hidden="true">
+          <svg viewBox="-200 -200 400 400">
+            <circle r="188" fill="none" stroke="currentColor" stroke-width="1" opacity="0.18" />
+            <circle r="160" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 13" opacity="0.28" />
+            <circle r="116" fill="none" stroke="currentColor" stroke-width="1" opacity="0.12" />
+            <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.15">
+              <path d="M0 -116 L0 -26 M0 26 L0 116 M-116 0 L-26 0 M26 0 L116 0" />
+              <path d="M-82 -82 L-22 -22 M22 22 L82 82 M-82 82 L-22 22 M22 -22 L82 -82" />
+            </g>
+            <g fill="currentColor">
+              <g opacity="0.85">
+                <polygon points="0,-148 12,-16 0,0 -12,-16" />
+                <polygon points="0,-148 12,-16 0,0 -12,-16" transform="rotate(90)" />
+                <polygon points="0,-148 12,-16 0,0 -12,-16" transform="rotate(180)" />
+                <polygon points="0,-148 12,-16 0,0 -12,-16" transform="rotate(270)" />
+              </g>
+              <g opacity="0.35" transform="rotate(45)">
+                <polygon points="0,-100 8,-11 0,0 -8,-11" />
+                <polygon points="0,-100 8,-11 0,0 -8,-11" transform="rotate(180)" />
+              </g>
+              <g opacity="0.35" transform="rotate(135)">
+                <polygon points="0,-100 8,-11 0,0 -8,-11" />
+                <polygon points="0,-100 8,-11 0,0 -8,-11" transform="rotate(180)" />
+              </g>
+              <circle r="12" fill="var(--ink-900)" stroke="currentColor" stroke-width="1.5" />
+              <circle r="4" fill="var(--candle)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ПОДГОТОВКА МИРА -->
+    <section id="view-preparation" class="app-view">
+      <div class="container-md">
+        <div id="prep-setup-stage" class="paper-card">
+          <p class="eyebrow">Шаг 1 · Мир и сюжет</p>
+          <h1 class="font-book">Опишите ваше приключение</h1>
+          <p class="muted">Опишите завязку своими словами, выберите готовый шаблон или приложите PDF/TXT приключения — движок сам разберёт сцены и персонажей.</p>
+
+          <div class="prep-presets">
+            <button type="button" class="btn-secondary" data-prep-preset="pines">Шаблон: Тайна трёх сосен</button>
+            <button type="button" class="btn-secondary" data-prep-preset="caravan">Шаблон: Северный караван</button>
+            <button type="button" class="btn-secondary" data-prep-preset="sandbox">Чистый лист (песочница)</button>
+          </div>
+
+          <label class="field-label" for="prep-title">Название кампании</label>
+          <input id="prep-title" class="field-input" type="text" maxlength="100" placeholder="Например: Тайна трёх сосен" />
+
+          <div></div>
+          <label class="field-label" for="prep-description">Замысел или стартовая ситуация (необязательно)</label>
+          <textarea id="prep-description" class="field-textarea" rows="4" maxlength="4000" placeholder="Где начинается история, что случилось и какая цель у героя?"></textarea>
+
+          <div></div>
+          <label class="field-label">Файл приключения (PDF, TXT или MD — необязательно)</label>
+          <div class="prep-presets">
+            <label class="btn-secondary">
+              Загрузить файл приключения
+              <input id="prep-file-input" type="file" accept=".pdf,.txt,.md" hidden />
+            </label>
+            <span id="prep-file-status" class="muted" role="status"></span>
+          </div>
+          <div id="prep-book-progress" hidden><progress id="prep-book-bar" class="prep-book-bar" max="100" value="0"></progress></div>
+          <div id="prep-files-list" class="prep-files"></div>
+
+          <div></div>
+          <div class="prep-presets">
+            <button type="button" id="prep-next-btn" class="btn-primary">Дальше: создать героя →</button>
+            <button type="button" data-nav="welcome" class="btn-secondary">Назад</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. КОНСТРУКТОР ГЕРОЯ (BG3 STYLE + NAT20 CONTRACT) -->
+    <section id="view-wizard" class="app-view">
+      <div class="container-lg">
+        <div class="wizard-head">
+          <div>
+            <p class="eyebrow">Конструктор героя · Nat20</p>
+            <h1>Создание персонажа</h1>
+          </div>
+          <div class="prep-presets">
+            <button type="button" id="wizard-recommend-btn" class="btn-secondary">★ Рекомендовать всё</button>
+          </div>
+        </div>
+
+        <nav id="wizard-step-tabs" class="wizard-tabs" aria-label="Шаги создания героя"></nav>
+
+        <div class="wizard-grid">
+          <div>
+            <div id="wizard-stage" class="paper-card"></div>
+            <div>
+              <button type="button" id="wizard-prev-btn" class="btn-secondary">← Назад</button>
+              <span id="wizard-step-counter" class="muted tabular-nums">Шаг 1 из 6</span>
+              <button type="button" id="wizard-next-btn" class="btn-primary">Дальше →</button>
+            </div>
+          </div>
+
+          <aside id="wizard-sheet-panel" class="paper-sheet" aria-label="Предпросмотр листа героя">
+            <div>
+              <span class="menu-caption">Лист героя · Nat20</span>
+              <span id="wiz-sheet-status">Сборка…</span>
+            </div>
+            <h2 id="wiz-sheet-name" class="font-book">Новый герой</h2>
+            <p id="wiz-sheet-meta">Выберите вид и класс</p>
+
+            <div class="sheet-vitals-2x2 tabular-nums">
+              <div><small>Макс. хиты</small><strong id="wiz-sheet-hp">—</strong></div>
+              <div><small>Защита (КД)</small><strong id="wiz-sheet-ac">—</strong></div>
+              <div><small>Скорость</small><strong id="wiz-sheet-speed">—</strong></div>
+              <div><small>Бонус мастерства</small><strong id="wiz-sheet-pb">+2</strong></div>
+            </div>
+
+            <div id="wiz-sheet-abilities" class="sheet-abilities-3x2 tabular-nums"></div>
+
+            <dl class="sheet-dl">
+              <div class="sheet-dl-row"><dt>Спасброски</dt><dd id="wiz-sheet-saves">—</dd></div>
+              <div class="sheet-dl-row"><dt>Навыки</dt><dd id="wiz-sheet-skills">—</dd></div>
+              <div class="sheet-dl-row"><dt>Черты</dt><dd id="wiz-sheet-feats">—</dd></div>
+            </dl>
+            <p id="wiz-sheet-issues" class="muted" hidden></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ИГРОВОЙ СТОЛ -->
+    <section id="view-play" class="app-view">
+      <div id="play-layout-grid">
+        <div id="play-main-col">
+          <button type="button" id="play-older-bar" hidden>
+            <span id="play-older-label">Показать ранние ходы</span>
+            <span>показать</span>
+          </button>
+
+          <div id="play-feed" tabindex="0" role="region" aria-label="История приключения" aria-live="polite">
+            <div id="play-feed-inner"></div>
+          </div>
+
+          <div class="chat-jump-wrap">
+            <button type="button" id="chat-jump-latest" hidden>↓ К последнему ходу</button>
+          </div>
+
+          <div class="play-composer-wrap">
+            <div class="play-composer-inner">
+              <div id="play-combat-bar" class="combat-bar" hidden></div>
+              <form id="play-form" class="play-form">
+                <label for="play-input" class="sr-only">Ваша реплика</label>
+                <textarea id="play-input" rows="1" maxlength="4000" enterkeyhint="send" placeholder="Что делает герой? Enter — отправить…"></textarea>
+                <button type="submit" id="play-send-btn" class="btn-primary">Сказать</button>
+              </form>
+              <div class="composer-meta">
+                <span id="play-turn-note" class="tabular-nums">ход 1 · сохранено</span>
+                <span class="desktop-only">Enter — отправить · Shift + Enter — новая строка</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="scene-character-sheet" aria-label="Лист персонажа рядом со сценой">
+          <div id="scene-sheet-content" class="paper-sheet"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. НАСТРОЙКИ ПРИЛОЖЕНИЯ -->
+    <section id="view-settings" class="app-view">
+      <div class="container-md">
+        <p class="eyebrow">Профиль и система</p>
+        <h1 class="font-book">Настройки приложения</h1>
+
+        <div class="settings-layout">
+          <div role="tablist" aria-label="Разделы настроек" class="settings-sidebar">
+            <button type="button" role="tab" data-stab="general" aria-selected="true" class="stab-btn">Общие</button>
+            <button type="button" role="tab" data-stab="appearance" aria-selected="false" class="stab-btn">Оформление</button>
+            <button type="button" role="tab" data-stab="cloud" aria-selected="false" class="stab-btn">ИИ-мастер</button>
+            <button type="button" role="tab" data-stab="data" aria-selected="false" class="stab-btn">Данные и копии</button>
+          </div>
+
+          <div>
+            <div id="spane-general" class="spane paper-card">
+              <div>
+                <label class="field-label" for="set-start-page">При запуске приложения</label>
+                <select id="set-start-page" class="field-select">
+                  <option value="welcome">Стартовая страница</option>
+                  <option value="play">Последняя кампания</option>
+                </select>
+              </div>
+              <label class="check-row">
+                <input id="set-remember" type="checkbox" checked />
+                <span>Запоминать последнюю открытую кампанию</span>
+              </label>
+              <p class="muted">Подтверждённые действия сохраняются в SQLite сразу после расчёта движком Nat20, до генерации художественного описания.</p>
+            </div>
+
+            <div id="spane-appearance" class="spane paper-card" hidden>
+              <div>
+                <label class="field-label" for="set-theme-select">Цветовая палитра</label>
+                <select id="set-theme-select" class="field-select">
+                  <option value="dark">Тёмный стол (ночной режим)</option>
+                  <option value="light">Светлый лист (тёплая бумага)</option>
+                </select>
+              </div>
+              <label class="check-row">
+                <input id="set-animations" type="checkbox" checked />
+                <span>Анимация 3D-броска d20 и плавные переходы</span>
+              </label>
+              <label class="check-row">
+                <input id="set-sound" type="checkbox" checked />
+                <span>Тактильный звук стола (стук d20, звон Нат 20, отклик Мастера)</span>
+              </label>
+            </div>
+
+            <div id="spane-cloud" class="spane paper-card" hidden>
+              <div>
+                <h2 class="font-book">Речь и подключение ИИ-мастера</h2>
+                <p id="set-cloud-status" class="muted">Проверяем состояние сервера…</p>
+              </div>
+              <div>
+                <label class="field-label" for="set-narrative-mode">Речь Мастера в текущей кампании</label>
+                <select id="set-narrative-mode" class="field-select">
+                  <option value="auto">По умолчанию сервера (Живой Мастер)</option>
+                  <option value="live">Живой Мастер (богатый язык и диалоги)</option>
+                  <option value="strict">Строгий книжный (только сухие факты)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="set-style">Литературный стиль Мастера</label>
+                <input id="set-style" class="field-input" type="text" maxlength="600" placeholder="Например: атмосферное тёмное фэнтези, короткие яркие фразы" />
+              </div>
+              <div class="prep-presets">
+                <button type="button" id="set-save-master" class="btn-primary">Сохранить стиль Мастера</button>
+              </div>
+
+              <div class="cloud-divider">
+                <h2 class="font-book">Подключение провайдера API</h2>
+                <div class="settings-grid-2">
+                  <div>
+                    <label class="field-label" for="set-provider-name">Провайдер</label>
+                    <input id="set-provider-name" class="field-input" type="text" maxlength="100" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="set-base-url">Base URL</label>
+                    <input id="set-base-url" class="field-input" type="url" maxlength="400" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="set-model-name">Модель рассказчика (Narrator)</label>
+                    <input id="set-model-name" class="field-input" type="text" maxlength="200" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="set-day-budget">Дневной лимит (RUB, пусто = без лимита)</label>
+                    <input id="set-day-budget" class="field-input tabular-nums" type="number" min="0" step="1" />
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="set-api-key">Новый API-ключ</label>
+                  <input id="set-api-key" class="field-input" type="password" autocomplete="new-password" placeholder="Оставьте пустым, чтобы сохранить текущий ключ на сервере" />
+                </div>
+                <div class="prep-presets">
+                  <button type="button" id="set-save-cloud" class="btn-primary">Сохранить подключение</button>
+                  <button type="button" id="set-probe-cloud" class="btn-secondary">Короткий тест связи</button>
+                </div>
+                <p id="set-probe-result" class="muted" role="status" hidden></p>
+              </div>
+            </div>
+
+            <div id="spane-data" class="spane paper-card" hidden>
+              <div>
+                <h2 class="font-book">Сохранения и аккаунт</h2>
+                <p class="muted">Каждый ход сохраняется автоматически. Можно создать именованную контрольную точку или выгрузить кампанию в JSON.</p>
+              </div>
+              <div class="prep-presets">
+                <button type="button" id="set-create-save" class="btn-primary">Создать контрольную точку</button>
+                <button type="button" id="set-export-json" class="btn-secondary">Экспорт кампании (.json)</button>
+              </div>
+              <div id="set-auth-box" hidden>
+                <p id="set-auth-user" class="muted"></p>
+                <form method="post" action="/auth/logout">
+                  <button type="submit" class="btn-secondary">Выйти из аккаунта</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. О ПРОЕКТЕ -->
+    <section id="view-about" class="app-view info-page">
+      <div id="about-overview" class="info-hero">
+        <p class="menu-caption">О проекте / Solo Realms AI</p>
+        <h1>Большая история.<br /><em>За вашим столом.</em></h1>
+        <p class="info-lead">Одиночное ролевое приключение, где вы решаете, как поступит герой, правила считает движок Nat20, а ИИ-мастер оживляет мир по ту сторону листа.</p>
+        <span class="prototype-label">Solo Realms AI · D&amp;D 2024 / SRD 5.2</span>
+      </div>
+
+      <section id="about-guide" class="info-block">
+        <p class="menu-caption">Как играть</p>
+        <h2>От идеи до первого броска</h2>
+        <div class="guide-grid">
+          <article><span class="guide-number">01</span><h3>Задайте мир</h3><p>На главной выберите «Новое приключение». Опишите сюжет своими словами или загрузите файл книги — движок сам разберёт сцены и NPC.</p></article>
+          <article><span class="guide-number">02</span><h3>Создайте героя</h3><p>Выберите вид, класс, предысторию (все 8 D&amp;D 2024) и разложите 27 очков в стиле Baldur's Gate 3.</p></article>
+          <article><span class="guide-number">03</span><h3>Сделайте ход</h3><p>Опишите действие своими словами или нажмите быстрое действие. Движок выполнит 3D-бросок d20, а Мастер продолжит историю.</p></article>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <p class="menu-caption">Устройство игры</p>
+        <h2>История, правила и память</h2>
+        <p>Механику, броски, характеристики и инвентарь считает детерминированный движок Nat20 на сервере. ИИ-мастер никогда не подменяет числа и не выдумывает несуществующих предметов — он превращает проверенные факты в живую литературу.</p>
+      </section>
+
+      <section id="about-version" class="info-block">
+        <p class="menu-caption">Версия и авторство</p>
+        <h2>Solo Realms AI · «Стол и лист»</h2>
+        <p>Правила: System Reference Document 5.2, © Wizards of the Coast LLC, лицензия CC BY 4.0. Шрифты: EB Garamond и PT Sans (SIL OFL 1.1). Самостоятельный проект, не аффилированный с Wizards of the Coast.</p>
+      </section>
+    </section>
+  </main>
+
+  <div id="app-toast" role="status" class="app-toast" hidden></div>
+</body>
+</html>
