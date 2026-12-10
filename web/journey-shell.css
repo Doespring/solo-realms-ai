@@ -1,0 +1,166 @@
+/* r269 — Контекстная полоса пути (journey-bar) и 3-шаговый гайд «Как играть»
+   из макета solo_realms_ai.html. Все цвета из web/design-tokens.css. */
+
+.journey-bar {
+  background: var(--ink-850);
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+}
+
+.journey-bar[hidden] {
+  display: none;
+}
+
+.journey-inner {
+  max-width: 1200px;
+  padding: 12px 24px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.journey-eyebrow {
+  margin: 0 0 2px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--candle);
+}
+
+.journey-title {
+  margin: 0;
+  font-family: var(--font-book);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.journey-steps,
+.play-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.journey-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.journey-step__num {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.journey-step[aria-current="step"] {
+  color: var(--candle);
+  font-weight: 700;
+}
+
+.journey-step[aria-current="step"] .journey-step__num {
+  background: var(--candle-fill);
+  border-color: var(--candle-fill);
+  color: var(--candle-ink);
+}
+
+.journey-connector {
+  width: 18px;
+  height: 1px;
+  background: var(--control-line);
+}
+
+.play-tools button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  background: var(--ink-900);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.play-tools button:hover {
+  border-color: var(--candle);
+  color: var(--candle);
+}
+
+.play-tools button[aria-current="page"] {
+  border-color: var(--candle);
+  color: var(--candle);
+}
+
+/* На телефоне узкая шапка и клавиатура: journey-bar скрыт при открытой клавиатуре
+   и не мешает высоте игрового экрана 375 px. */
+@media (max-width: 900px) {
+  .journey-bar {
+    display: none;
+  }
+}
+
+/* ── Блок «Как играть» (3 карточки) на странице «О проекте» ─────────────── */
+.about-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.about-guide-card {
+  padding: 18px;
+  background: var(--ink-850);
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+}
+
+.about-guide-num {
+  display: block;
+  color: var(--candle);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.about-guide-card h3 {
+  margin: 10px 0 6px;
+  font-family: var(--font-book);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.about-guide-card p {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+@media (max-width: 720px) {
+  .about-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
