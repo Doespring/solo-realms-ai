@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Витрина 3D-кубов · Solo Realms AI</title>
+  <link rel="stylesheet" href="/static/v2/app.css?v=r332" />
+  <link rel="stylesheet" href="/static/d20-3d.css?v=r332" />
+  <link rel="stylesheet" href="/static/dice-demo.css?v=r332" />
+</head>
+<body class="effects">
+  <main class="demo-wrap">
+    <header class="demo-head">
+      <div>
+        <p class="eyebrow">Solo Realms AI · 3D-SVG полиэдры</p>
+        <h1 class="font-book">Отсмотр анимаций всех кубов D&amp;D</h1>
+      </div>
+      <div class="demo-head-actions">
+        <button type="button" id="demo-theme-btn" class="btn-secondary">Светлая тема</button>
+        <a href="/" class="btn-secondary">← В игру</a>
+      </div>
+    </header>
+
+    <section class="paper-card demo-panel">
+      <div class="demo-group">
+        <span class="gm-sec-title">Одиночные кубы</span>
+        <div class="demo-btn-row" id="demo-single-row">
+          <button type="button" class="btn-secondary" data-preset="d4">d4 (тетраэдр)</button>
+          <button type="button" class="btn-secondary" data-preset="d6">d6 (куб)</button>
+          <button type="button" class="btn-secondary" data-preset="d8">d8 (октаэдр)</button>
+          <button type="button" class="btn-secondary" data-preset="d10">d10</button>
+          <button type="button" class="btn-secondary" data-preset="d12">d12</button>
+          <button type="button" class="btn-secondary" data-preset="d20">d20</button>
+          <button type="button" class="btn-secondary" data-preset="d100">d100 (2×d10)</button>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <span class="gm-sec-title">Мульти-броски (2+ кубов одновременно)</span>
+        <div class="demo-btn-row" id="demo-multi-row">
+          <button type="button" class="btn-primary" data-preset="adv">2d20 Преимущество</button>
+          <button type="button" class="btn-secondary" data-preset="dis">2d20 Помеха</button>
+          <button type="button" class="btn-secondary" data-preset="potion">2d4 + 2 Зелье лечения</button>
+          <button type="button" class="btn-secondary" data-preset="greatsword">2d6 + 4 Двуручный меч</button>
+          <button type="button" class="btn-secondary" data-preset="combo">d20 + d8 Атака и урон</button>
+          <button type="button" class="btn-secondary" data-preset="stats">4d6 Характеристика</button>
+          <button type="button" class="btn-primary" data-preset="all6">Все 6 кубов сразу!</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo-stage-host" class="demo-stage-host"></section>
+  </main>
+
+  <script src="/static/d20-3d.js?v=r332"></script>
+  <script src="/static/dice-demo.js?v=r332"></script>
+</body>
+</html>
