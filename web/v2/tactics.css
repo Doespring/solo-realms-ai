@@ -1,0 +1,122 @@
+/* Solo Realms AI — Project 3 Tactics 2.0, Reactions, Peaceful Exit, Loot & Merchant UI (CSP-clean). */
+
+.tac-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tac-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tac-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tac-chip {
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-bg-2);
+  color: var(--sheet-ink);
+  cursor: pointer;
+}
+
+.tac-chip:hover:not(:disabled) {
+  border-color: var(--candle);
+  color: var(--candle);
+}
+
+.tac-chip.is-danger { border-color: #b84a45; }
+.tac-chip.is-gold { border-color: var(--candle); color: var(--candle); }
+
+.tac-morale-alert {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #c28a3d;
+  background: var(--sheet-bg-2);
+  font-size: 12px;
+  color: var(--sheet-ink);
+}
+
+.shop-dlg {
+  max-width: 600px;
+  width: calc(100% - 28px);
+  border: 1px solid var(--sheet-line);
+  border-radius: 14px;
+  background: var(--sheet-bg);
+  color: var(--sheet-ink);
+  padding: 20px 22px;
+}
+
+.shop-dlg::backdrop { background: var(--overlay); }
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 48vh;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--sheet-line-soft);
+  background: var(--sheet-bg-2);
+}
+
+.shop-item-meta { min-width: 0; flex: 1; }
+.shop-item-meta strong { font-size: 13.5px; color: var(--sheet-ink); display: block; }
+.shop-item-meta span { font-size: 12px; color: var(--sheet-ink-2); }
+
+.shop-price {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--candle);
+  white-space: nowrap;
+}
+
+.loot-banner {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--candle);
+  background: var(--sheet-bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* SVG tactical props & spell zones on 16x12 combat grid (r361) */
+.vtt-props-layer { pointer-events: none; }
+.vtt-spell-zone { fill: rgba(216, 160, 92, 0.22); stroke: rgba(216, 160, 92, 0.72); stroke-width: 2; stroke-dasharray: 6 4; }
+.vtt-spell-zone.is-web { fill: rgba(210, 215, 224, 0.24); stroke: rgba(235, 238, 245, 0.78); }
+.vtt-spell-zone.is-grease { fill: rgba(154, 128, 72, 0.28); stroke: rgba(204, 174, 92, 0.8); }
+.vtt-spell-zone.is-fog { fill: rgba(176, 198, 216, 0.30); stroke: rgba(206, 224, 240, 0.7); }
+.vtt-spell-zone.is-darkness { fill: rgba(16, 12, 24, 0.56); stroke: rgba(128, 92, 184, 0.72); }
+.vtt-spell-zone.is-radiant { fill: rgba(240, 200, 98, 0.28); stroke: rgba(248, 216, 120, 0.85); }
+.vtt-prop-box { fill: rgba(34, 28, 22, 0.52); stroke: rgba(216, 160, 92, 0.55); stroke-width: 1.5; }
+.vtt-prop-box.is-barrel { fill: rgba(164, 52, 42, 0.38); stroke: #d8654e; }
+.vtt-prop-box.is-pillar { fill: rgba(84, 74, 62, 0.65); stroke: #b8a48c; }
+.vtt-prop-box.is-chest { fill: rgba(164, 124, 42, 0.42); stroke: #e6b85a; }
+.vtt-prop-box.is-trap { fill: rgba(186, 108, 34, 0.35); stroke: #e49b3c; stroke-dasharray: 4 3; }
+.vtt-prop-box.is-door.is-open { opacity: 0.32; }
+.vtt-prop-glyph { font-size: 16px; fill: #f5ebd9; }
