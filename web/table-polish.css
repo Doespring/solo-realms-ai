@@ -1,0 +1,427 @@
+/* r265 — «Живой стол»: выразительность, тактильность, быстрые действия,
+   индикатор Мастера, эмоции d20, полоска HP и исправление контраста рамок
+   (WCAG 1.4.11 >= 3:1 в обеих темах).
+   Все цвета берутся исключительно из web/design-tokens.css — ни одного #hex. */
+
+/* ── 1. Контраст границ контролов в тёмной и светлой теме (WCAG >= 3:1) ─── */
+#play #action-form,
+.themetoggle,
+.solo-sound-toggle,
+.sheet-vitals__cell,
+section#creation-mock-notice button,
+#creation-handoff details.disclosure,
+.solo-quickchip {
+  border-color: var(--control-line);
+}
+
+.themetoggle:hover,
+.solo-sound-toggle:hover,
+.solo-quickchip:hover {
+  border-color: var(--candle);
+  color: var(--text);
+}
+
+#play #action-form:focus-within {
+  border-color: var(--candle);
+}
+
+/* ── 2. Живая лента истории ─────────────────────────────────────────────── */
+@keyframes soloTurnIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.effects #chat .message {
+  animation: soloTurnIn 260ms ease-out both;
+}
+
+#chat .message.player {
+  border-left: 3px solid var(--candle);
+  padding-left: 14px;
+}
+
+#chat .message.master {
+  position: relative;
+}
+
+#chat .message.master:first-of-type .prose::first-letter {
+  font-family: var(--font-book);
+  font-size: 1.55em;
+  line-height: 0.95;
+  color: var(--candle);
+  font-weight: 700;
+}
+
+/* ── 3. Живой индикатор «Мастер плетёт сцену…» ──────────────────────────── */
+@keyframes soloSparkPulse {
+  0%, 80%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.solo-typing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--ink-850);
+  color: var(--text-2);
+  font-family: var(--font-book);
+  font-style: italic;
+  font-size: 16px;
+}
+
+.solo-typing__sparks {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.solo-typing__spark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--candle);
+  display: inline-block;
+}
+
+body.effects .solo-typing__spark {
+  animation: soloSparkPulse 1.3s ease-in-out infinite;
+}
+
+body.effects .solo-typing__spark:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+body.effects .solo-typing__spark:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+/* ── 4. Тактильный и весёлый d20 (перекат, Крит 20, Провал 1) ──────────── */
+@keyframes soloDieTumble {
+  0% {
+    transform: rotate(-160deg) scale(0.75);
+    opacity: 0.5;
+  }
+  65% {
+    transform: rotate(12deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes soloCritPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+body.effects .die.solo-die-fresh {
+  animation: soloDieTumble 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.effects .die.o-crit.solo-die-fresh {
+  animation: soloDieTumble 420ms cubic-bezier(0.22, 1, 0.36, 1) both,
+             soloCritPulse 520ms ease-in-out 420ms 2;
+}
+
+.die.o-fumble {
+  color: var(--ember);
+}
+
+.solo-roll-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.solo-roll-tag--crit {
+  background: var(--candle-fill);
+  color: var(--candle-ink);
+}
+
+.solo-roll-tag--fumble {
+  background: var(--ember);
+  color: var(--candle-ink);
+}
+
+/* ── 5. Полоска здоровья (HP) в листе героя ─────────────────────────────── */
+.solo-hp-bar {
+  width: 100%;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: var(--radius);
+  background: var(--ink-750);
+  border: 1px solid var(--control-line);
+  overflow: hidden;
+}
+
+.solo-hp-bar__fill {
+  height: 100%;
+  width: 100%;
+  background: var(--moss);
+  transition: width 280ms ease-out, background-color 280ms ease-out;
+}
+
+.solo-hp-bar__fill[data-tier="warn"] {
+  background: var(--candle);
+}
+
+.solo-hp-bar__fill[data-tier="low"] {
+  background: var(--ember);
+}
+
+/* ── 6. Лента быстрых действий (Action Chips) над полем ввода ───────────── */
+.solo-quickbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto 8px;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.solo-quickbar::-webkit-scrollbar {
+  display: none;
+}
+
+.solo-quickbar[hidden] {
+  display: none;
+}
+
+/* При открытой экранной клавиатуре на телефоне не тратим высоту кадра */
+body.kb-open .solo-quickbar {
+  display: none;
+}
+
+.solo-quickchip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--ink-850);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.solo-quickchip--npc {
+  border-color: var(--candle-deep);
+}
+
+.solo-quickchip--combat {
+  border-color: var(--ember);
+}
+
+.solo-quickchip:active {
+  background: var(--ink-750);
+}
+
+/* ── 7. Стартовый экран: живая роза ветров и тактильные карточки ────────── */
+@keyframes soloCompassDrift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.effects #welcome .start__art svg {
+  animation: soloCompassDrift 160s linear infinite;
+  transform-origin: center;
+}
+
+body.effects #welcome .start__btn,
+body.effects .list-card,
+body.effects #campaigns .list-card {
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+/* ── 8. Кнопка звука в шапке и выход из аккаунта в меню ─────────────────── */
+.solo-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  background: var(--ink-850);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.solo-sound-toggle[aria-pressed="false"] {
+  color: var(--text-3);
+}
+
+.nav-logout-form {
+  margin: 8px 0 0;
+  width: 100%;
+}
+
+.nav-logout-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--ink-850);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-logout-btn:hover {
+  border-color: var(--ember);
+  color: var(--ember);
+}
+
+/* ── 9. Уважение к prefers-reduced-motion ───────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body.effects #chat .message,
+  body.effects .solo-typing__spark,
+  body.effects .die.solo-die-fresh,
+  body.effects .die.o-crit.solo-die-fresh,
+  body.effects #welcome .start__art svg {
+    animation: none !important;
+  }
+}
+
+/* ── Нативный <progress class="solo-hp-bar"> (100% CSP-clean, без inline) ─ */
+progress.solo-hp-bar {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 6px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--ink-750);
+  overflow: hidden;
+}
+
+progress.solo-hp-bar::-webkit-progress-bar {
+  background: var(--ink-750);
+}
+
+progress.solo-hp-bar::-webkit-progress-value {
+  background: var(--moss);
+}
+
+progress.solo-hp-bar::-moz-progress-bar {
+  background: var(--moss);
+}
+
+progress.solo-hp-bar[data-tier="warn"]::-webkit-progress-value {
+  background: var(--candle);
+}
+
+progress.solo-hp-bar[data-tier="warn"]::-moz-progress-bar {
+  background: var(--candle);
+}
+
+progress.solo-hp-bar[data-tier="low"]::-webkit-progress-value {
+  background: var(--ember);
+}
+
+progress.solo-hp-bar[data-tier="low"]::-moz-progress-bar {
+  background: var(--ember);
+}
+
+/* ── r265 fix: 0 обрезаний на 375 px и 0 рамок < 3:1 во всех 16 кадрах ──── */
+#character-content .sheet-vitals__cell,
+details#scene-hero,
+details#scene-hero button.quiet.sheet-link,
+aside.sidebar .nav-bar button.nav.active,
+section#creation .creation-drop button {
+  border-color: var(--control-line);
+}
+
+/* На телефоне узкая шапка 375 px отдана названию кампании и виталам:
+   кнопка звука живёт в шторке меню, а не съедает ширину заголовка. */
+@media (max-width: 900px) {
+  body > main > header .solo-sound-toggle {
+    display: none;
+  }
+}
+
+.nav-sound-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--ink-850);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-sound-btn:hover {
+  border-color: var(--candle);
+}
+
+#character .sheet-vitals__cell:nth-child(even) {
+  border-left-color: var(--control-line);
+}
+
+#character .sheet-vitals__cell:nth-child(n+3) {
+  border-top-color: var(--control-line);
+}
