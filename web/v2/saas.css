@@ -1,0 +1,300 @@
+/* Solo Realms AI — Project 2 SaaS, One-Click Adventures, Landing & Admin UI (CSP-clean, dark + light). */
+
+.landing-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink-900);
+  color: var(--sheet-ink);
+}
+
+.landing-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.landing-hero {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 44px;
+}
+
+.landing-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--candle);
+  margin-bottom: 10px;
+}
+
+.landing-hero h1 {
+  font-size: clamp(28px, 4.4vw, 44px);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: var(--sheet-ink);
+}
+
+.landing-lead {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--sheet-ink-2);
+  margin: 0 0 24px;
+}
+
+.landing-cta-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.landing-cta {
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.landing-sec {
+  margin-top: 38px;
+}
+
+.landing-sec h2 {
+  font-size: 24px;
+  margin: 0 0 16px;
+  color: var(--sheet-ink);
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.adv-card {
+  background: var(--sheet-bg);
+  border: 1px solid var(--sheet-line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adv-tag {
+  font-size: 11.5px;
+  color: var(--candle);
+  font-weight: 600;
+}
+
+.adv-card h3 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--sheet-ink);
+}
+
+.adv-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+  flex: 1;
+}
+
+.adv-meta {
+  font-size: 11.5px;
+  color: var(--sheet-ink-3);
+  border-top: 1px solid var(--sheet-line-soft);
+  padding-top: 8px;
+}
+
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.lf-item {
+  background: var(--sheet-bg-2);
+  border: 1px solid var(--sheet-line-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lf-item strong { color: var(--sheet-ink); font-size: 14.5px; }
+.lf-item span { color: var(--sheet-ink-2); font-size: 13px; line-height: 1.45; }
+
+.landing-foot {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sheet-line-soft);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--sheet-ink-3);
+}
+
+/* In-app One-Click Adventures shelf */
+.saas-adv-shelf {
+  margin: 22px 0;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-bg);
+}
+
+.saas-adv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.saas-adv-head h3 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--sheet-ink);
+}
+
+.saas-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.saas-adv-card {
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid var(--sheet-line-soft);
+  background: var(--sheet-bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.saas-adv-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--sheet-ink);
+}
+
+.saas-adv-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sheet-ink-2);
+  flex: 1;
+}
+
+.saas-pregen-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.saas-pregen-btn {
+  flex: 1;
+  min-width: 96px;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 7px;
+  border: 1px solid var(--candle);
+  background: var(--sheet-bg);
+  color: var(--sheet-ink);
+  cursor: pointer;
+}
+
+.saas-pregen-btn:hover:not(:disabled) {
+  background: var(--candle-fill);
+  color: var(--candle-ink);
+}
+
+/* Account / BYOK / Admin box inside Settings */
+.saas-panel {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saas-panel h4 {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--sheet-ink);
+}
+
+.saas-quota-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.saas-stat {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--sheet-bg);
+  border: 1px solid var(--sheet-line-soft);
+}
+
+.saas-stat-lbl { font-size: 11px; color: var(--sheet-ink-3); }
+.saas-stat-val { font-size: 16px; font-weight: 700; color: var(--sheet-ink); margin-top: 2px; }
+
+.saas-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.saas-row .field-input { flex: 1; min-width: 180px; }
+
+.saas-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.saas-admin-table th,
+.saas-admin-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--sheet-line-soft);
+  color: var(--sheet-ink);
+}
+
+.saas-admin-table th { color: var(--sheet-ink-3); font-weight: 600; }
+
+.saas-share-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sheet-line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saas-share-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--sheet-bg-2);
+  border: 1px solid var(--sheet-line-soft);
+}
+
+.saas-share-item a {
+  color: var(--candle);
+  word-break: break-all;
+}
